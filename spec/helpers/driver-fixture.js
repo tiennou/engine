@@ -33,6 +33,7 @@ exports.constants = {
     NUKE_DAMAGE: {0: 10000000, 2: 5000000},
     TOMBSTONE_DECAY_POWER_CREEP: 500,
     POWER_CREEP_SPAWN_COOLDOWN: 8 * 3600 * 1000,
+    EVENT_ENTER: 13,
     EVENT_TRANSFER: 12,
     OBSTACLE_OBJECT_TYPES: [
         'spawn', 'creep', 'powerCreep', 'source', 'mineral', 'deposit',
