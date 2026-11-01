@@ -28,11 +28,13 @@ for(const nukeLands of [true, false]) {
         }
 
         const before = Date.now();
+        const roomEvents = {};
         processPower({
             gameTime,
             roomObjectsByType: {powerCreep: [structuredClone(creep)]},
             bulkObjects,
-            bulkUsersPowerCreeps: {update: (id, data) => accountUpdates.push({id, ...data})}
+            bulkUsersPowerCreeps: {update: (id, data) => accountUpdates.push({id, ...data})},
+            roomEvents
         });
 
         assert.deepEqual(removed, [creep._id]);
@@ -43,5 +45,10 @@ for(const nukeLands of [true, false]) {
         assert.ok(accountUpdates[0].spawnCooldownTime <= Date.now() + C.POWER_CREEP_SPAWN_COOLDOWN);
         assert.deepEqual(inserted.map(({type, store}) => ({type, store})),
             nukeLands ? [] : [{type: 'tombstone', store: {ops: 10}}]);
+        assert.deepEqual(roomEvents[creep.room], [{
+            event: C.EVENT_OBJECT_DESTROYED,
+            objectId: creep._id,
+            data: {type: 'powerCreep'}
+        }]);
     });
 }
