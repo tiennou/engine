@@ -3,7 +3,9 @@ var _ = require('lodash'),
     driver = utils.getDriver(),
     C = driver.constants;
 
-module.exports = function(object, {roomObjects, bulkObjects, bulkUsersPowerCreeps, gameTime}) {
+module.exports = function(object, {roomObjects, roomObjectsByType, bulkObjects, bulkUsersPowerCreeps, gameTime}) {
+
+    _.pull(roomObjectsByType.powerCreep, object);
 
     bulkObjects.remove(object._id);
 

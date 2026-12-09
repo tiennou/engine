@@ -28,10 +28,8 @@ module.exports = function(scope) {
     }
 
     if(roomObjectsByType.powerCreep) {
-        roomObjectsByType.powerCreep.forEach(creep => {
-            if(gameTime >= creep.ageTime-1 || creep.hits <= 0 || creep.killedByNuke) {
-               require('./power/_diePowerCreep')(creep, scope);
-            }
-        })
+        const dying = _.filter(roomObjectsByType.powerCreep, creep =>
+            gameTime >= creep.ageTime-1 || creep.hits <= 0 || creep.killedByNuke);
+        dying.forEach(creep => require('./power/_diePowerCreep')(creep, scope));
     }
 };
