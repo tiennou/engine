@@ -1544,3 +1544,7 @@ exports.make = function(_runtimeData, _intents, _register, _globals) {
 
     Object.defineProperty(globals, 'StructureTerminalNode', {enumerable: true, value: StructureTerminalNode});
 };
+
+exports.clear = function() {
+    runtimeData = intents = register = globals = createdCreepNames = lastActivateSafeMode = null;
+};
