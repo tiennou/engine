@@ -81,6 +81,7 @@ describe('destroyed object events', () => {
 
         diePowerCreep(creep, {
             roomObjects: {},
+            roomObjectsByType: {powerCreep: [creep]},
             bulkObjects: {insert() {}, remove() {}, update() {}},
             bulkUsersPowerCreeps: {update() {}},
             gameTime: 40,
